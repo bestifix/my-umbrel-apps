@@ -1,0 +1,10 @@
+id: rclone
+name: Rclone Mount
+version: "1.0.0"
+description: Cloud Storage Mount Service via Rclone
+developer: Custom
+website: https://rclone.org
+category: storage
+icon: https://rclone.org/img/rclone-120x120.png
+deletable: true
+dependencies: []

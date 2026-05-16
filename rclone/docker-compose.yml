@@ -1,0 +1,24 @@
+version: '3.7'
+
+services:
+  server:
+    image: rclone/rclone:latest
+    container_name: rclone_server_1
+    restart: on-failure
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    devices:
+      - /dev/fuse:/dev/fuse
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - ${APP_DATA_DIR}/data/config:/config
+      - ${APP_DATA_DIR}/data/cache:/cache
+      - ${UMBREL_ROOT}/data/storage/SN:/data:shared
+    command: >
+      mount sn: /data
+      --config /config/rclone.conf
+      --cache-dir /cache
+      --allow-other
+      --vfs-cache-mode full
